@@ -13,6 +13,7 @@
 //   /sw.js                 service worker — the clock keeps working offline
 
 import { withGate } from "./gate.js";
+import { appFiles } from "./app-icons.js";
 function pageHTML() {
   return `<!DOCTYPE html>
 <html lang="en" data-theme="midnight" data-font="mono">
@@ -24,9 +25,9 @@ function pageHTML() {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@600;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Roboto:wght@400;500;700&family=Montserrat:wght@800&display=swap">
@@ -3121,8 +3122,10 @@ const MANIFEST = JSON.stringify({
   background_color: "#07090f",
   theme_color: "#07090f",
   icons: [
+    { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    { src: "/icon-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
-    { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
   ],
 });
 
@@ -3177,6 +3180,11 @@ const site = {
       case "/icon.svg":
       case "/favicon.ico":
         return respond(ICON_SVG, "image/svg+xml", { "cache-control": "public, max-age=86400" });
+      case "/icon-180.png":
+      case "/icon-192.png":
+      case "/icon-512.png":
+      case "/icon-maskable.png":
+        return appFiles(url.pathname);   // PNG copies of the icon (src/app-icons.js)
       case "/sw.js":
         return respond(SW_JS, "application/javascript; charset=utf-8", { "service-worker-allowed": "/" });
       default:
